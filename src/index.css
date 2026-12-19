@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+
+  --color-pokedex-bg: #070712;
+  --color-pokedex-surface: rgba(15, 20, 42, 0.75);
+  --color-pokedex-surface-strong: rgba(20, 27, 56, 0.9);
+  --color-pokedex-border: rgba(255, 255, 255, 0.1);
+  --color-pokedex-red: #EF4444;
+  --color-pokedex-blue: #3B82F6;
+  --color-pokedex-yellow: #FFCB05;
+  --color-pokedex-text: #F1F5F9;
+  --color-pokedex-muted: #CBD5E1;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--color-pokedex-bg);
+    color: var(--color-pokedex-text);
+    font-family: var(--font-sans);
+  }
+}
+
+.pokedex-backdrop {
+  background-color: var(--color-pokedex-bg);
+  background-image:
+    radial-gradient(circle at 10% 8%, rgba(59, 130, 246, 0.14), transparent 38%),
+    radial-gradient(circle at 90% 10%, rgba(139, 92, 246, 0.12), transparent 36%),
+    radial-gradient(circle at 50% 95%, rgba(59, 130, 246, 0.08), transparent 42%);
+}
+
+.pokedex-wordmark {
+  color: #FFCB05;
+  text-shadow:
+    -2px -2px 0 #1E3A8A,
+    2px -2px 0 #1E3A8A,
+    -2px 2px 0 #1E3A8A,
+    2px 2px 0 #1E3A8A,
+    0 4px 14px rgba(59, 130, 246, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
